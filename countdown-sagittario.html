@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<title>Countdown Sagittario – Il tuo regalo sta arrivando</title>
+
+<style>
+    body {
+        font-family: "Georgia", serif;
+        background: radial-gradient(circle at top, #32004b, #0a0214);
+        color: #f6e8ff;
+        text-align: center;
+        padding-top: 80px;
+    }
+
+    h1 {
+        font-size: 2.4rem;
+        margin-bottom: 20px;
+        letter-spacing: 1px;
+        color: #f7d7ff;
+        text-shadow: 0 0 8px #a85dff;
+    }
+
+    #timer {
+        font-size: 3rem;
+        font-weight: bold;
+        margin-top: 20px;
+        color: #ffd6fb;
+        text-shadow: 0 0 10px #e58bff;
+    }
+
+    .symbol {
+        font-size: 80px;
+        margin-bottom: 20px;
+        color: #ffffff;
+        text-shadow: 0 0 12px #a85dff;
+    }
+
+    .sub {
+        font-size: 1.2rem;
+        opacity: 0.8;
+    }
+</style>
+</head>
+<body>
+
+<div class="symbol">♐</div>
+<h1>Countdown Sagittario</h1>
+<div class="sub">Il tuo regalo si svelerà alla fine del conto alla rovescia...</div>
+
+<div id="timer"></div>
+
+<script>
+    // Imposta la deadline per OGGI alle 22:45
+    let now = new Date();
+    let deadline = new Date(
+        now.getFullYear(),
+        now.getMonth(),
+        now.getDate(),
+        22, 45, 0
+    );
+
+    function updateTimer() {
+        let current = new Date().getTime();
+        let diff = deadline - current;
+
+        if (diff <= 0) {
+            document.getElementById("timer").innerHTML = "È il momento! 🎉";
+            clearInterval(counter);
+            window.location.href = "buono-regalo.pdf"; 
+            return;
+        }
+
+        let h = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+        let m = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+        let s = Math.floor((diff % (1000 * 60)) / 1000);
+
+        document.getElementById("timer").innerHTML =
+            h + "h " + m + "m " + s + "s";
+    }
+
+    updateTimer();
+    let counter = setInterval(updateTimer, 1000);
+</script>
+
+</body>
+</html>
